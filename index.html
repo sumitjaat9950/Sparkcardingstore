@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARKS GAMING STORE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;color:white;font-family:Arial,sans-serif;
+ background:linear-gradient(rgba(5,0,15,.55),rgba(5,0,15,.72)),
+ url("https://i.ibb.co/NnTqsTmW/IMG-4867.jpg") center/cover fixed no-repeat;
+ background-color:#080513;
+}
+.top-banner img{width:100%;max-height:280px;object-fit:cover;display:block}
+header{text-align:center;padding:18px 10px;background:rgba(15,7,35,.8)}
+header h1{margin:0;color:#d69aff;font-size:27px}
+header p{margin:8px 0 0;color:#ddd}
+.container{max-width:1100px;margin:auto;padding:15px}
+h2{text-align:center;color:#dda5ff}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.product{
+ background:rgba(15,8,30,.72);backdrop-filter:blur(3px);
+ border:1px solid #a45be9;border-radius:14px;
+ padding:12px;text-align:center;box-shadow:0 0 12px #7d31b8;
+}
+.product img{width:100%;height:90px;object-fit:contain}
+.product h3{margin:7px 0;font-size:16px}
+.amount{display:inline-block;background:rgba(20,5,35,.85);
+ border:1px solid #e2a5ff;border-radius:8px;padding:7px;
+ margin:5px 0;color:#ffe17b;font-size:18px;font-weight:bold}
+.price{font-size:20px;font-weight:bold;color:#fff}
+button{border:0;border-radius:8px;padding:10px;font-weight:bold;cursor:pointer}
+.buy{width:100%;margin-top:8px;background:linear-gradient(90deg,#8c35ff,#d13cff);color:white}
+.cart{background:rgba(15,8,30,.82);border:1px solid #7543a1;padding:15px;border-radius:12px;margin-top:25px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #49305e}
+.remove{background:#a52c46;color:white}
+input{width:100%;padding:12px;margin:7px 0;background:#0d0917;border:1px solid #70449b;border-radius:8px;color:white}
+.total{font-size:21px;color:#ffe078;font-weight:bold;margin:12px 0}
+.checkout{background:#20b85a;color:white;width:100%;font-size:16px}
+footer{text-align:center;color:#ddd;padding:20px;background:rgba(10,5,20,.7)}
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+<img src="https://i.ibb.co/G4LbnFpM/IMG-4865.jpg" alt="Gaming Store Banner">
+</div>
+
+<header>
+<h1>⚡ SPARKS GAMING STORE ⚡</h1>
+<p>FREE FIRE & BGMI TOP-UP STORE</p>
+</header>
+
+<div class="container">
+<h2>🔥 SELECT YOUR GAME PACK 🔥</h2>
+<div class="products" id="products"></div>
+
+<div class="cart">
+<h2>🛒 YOUR CART</h2>
+<div id="cartItems">अभी कोई पैकेज नहीं चुना गया।</div>
+<div class="total">Total: ₹<span id="total">0</span></div>
+<div id="uidFields"></div>
+<button class="checkout" onclick="checkout()">PURCHASE ON WHATSAPP</button>
+</div>
+</div>
+
+<footer>© 2026 SPARKS GAMING STORE</footer>
+
+<script>
+const FF_IMAGE="https://i.ibb.co/ZzTsMWHK/IMG-4861.jpg";
+const BGMI_IMAGE="https://i.ibb.co/sJtfmbtf/IMG-4862.jpg";
+
+const packages=[
+["Free Fire","25,000 Diamonds",2000],
+["BGMI","20,000 UC",2000],
+["Free Fire","25,000 Diamonds",2000],
+["BGMI","20,000 UC",2000],
+["Free Fire","25,000 Diamonds",2000],
+["BGMI","28,000 UC",2800],
+["Free Fire","35,000 Diamonds",2800],
+["BGMI","28,000 UC",2800],
+["Free Fire","35,000 Diamonds",2800],
+["BGMI","30,000 UC",3000],
+["Free Fire","37,500 Diamonds",3000],
+["BGMI","30,000 UC",3000],
+["Free Fire","37,500 Diamonds",3000],
+["BGMI","30,000 UC",3000],
+["Free Fire","62,500 Diamonds",5000],
+["BGMI","50,000 UC",5000],
+["Free Fire","62,500 Diamonds",5000],
+["BGMI","50,000 UC",5000],
+["Free Fire","125,000 Diamonds",10000],
+["BGMI","100,000 UC",10000],
+["Free Fire","125,000 Diamonds",10000]
+];
+
+let cart=[];
+
+function showProducts(){
+ document.getElementById("products").innerHTML=packages.map((p,i)=>{
+ let img=p[0]==="Free Fire"?FF_IMAGE:BGMI_IMAGE;
+ return `<div class="product">
+ <img src="${img}" alt="${p[0]} logo">
+ <h3>${p[0]}</h3>
+ <div class="amount">${p[1]}</div>
+ <div class="price">₹${p[2].toLocaleString("en-IN")}</div>
+ <button class="buy" onclick="addCart(${i})">ADD TO CART</button>
+ </div>`;
+ }).join("");
+}
+
+function addCart(i){cart.push(i);showCart()}
+
+function removeCart(index){cart.splice(index,1);showCart()}
+
+function showCart(){
+ let html="",total=0;
+ cart.forEach((id,index)=>{
+ let p=packages[id];total+=p[2];
+ html+=`<div class="cart-item">
+ <span>${p[0]} - ${p[1]} - ₹${p[2]}</span>
+ <button class="remove" onclick="removeCart(${index})">Remove</button>
+ </div>`;
+ });
+ document.getElementById("cartItems").innerHTML=html||"अभी कोई पैकेज नहीं चुना गया।";
+ document.getElementById("total").innerText=total.toLocaleString("en-IN");
+
+ let hasFF=cart.some(id=>packages[id][0]==="Free Fire");
+ let hasBGMI=cart.some(id=>packages[id][0]==="BGMI");
+ let fields="";
+ if(hasFF)fields+='<input id="ffuid" placeholder="Free Fire Player UID" inputmode="numeric">';
+ if(hasBGMI)fields+='<input id="bgmiuid" placeholder="BGMI Player UID" inputmode="numeric">';
+ document.getElementById("uidFields").innerHTML=fields;
+}
+
+function checkout(){
+ if(!cart.length){alert("पहले पैकेज चुनें!");return}
+ let hasFF=cart.some(id=>packages[id][0]==="Free Fire");
+ let hasBGMI=cart.some(id=>packages[id][0]==="BGMI");
+ let ffuid=hasFF?document.getElementById("ffuid").value.trim():"";
+ let bgmiuid=hasBGMI?document.getElementById("bgmiuid").value.trim():"";
+ if(hasFF&&!ffuid){alert("Free Fire UID डालें!");return}
+ if(hasBGMI&&!bgmiuid){alert("BGMI UID डालें!");return}
+ let total=cart.reduce((sum,id)=>sum+packages[id][2],0);
+ let message="Hello SPARKS GAMING STORE, I want to purchase:\n\n";
+ cart.forEach(id=>{
+ let p=packages[id];message+=p[0]+" - "+p[1]+" - ₹"+p[2]+"\n";
+ });
+ if(hasFF)message+="Free Fire UID: "+ffuid+"\n";
+ if(hasBGMI)message+="BGMI UID: "+bgmiuid+"\n";
+ message+="\nTotal: ₹"+total+"\nPlease confirm package and payment details.";
+ window.open("https://wa.me/919587220780
+text="+encodeURIComponent(message),"_blank");
+}
+showProducts();
+</script>
+</body>
+</html>
